@@ -14,6 +14,9 @@ const config: StorybookConfig = {
   // Writes manifests/components.json and manifests/docs.json into the build,
   // for agents that read the published site.
   features: {componentsManifest: true},
+  // The order of the pages in the sidebar. Storybook 11 reads it here, not
+  // from preview.ts.
+  storySorts: [{order: ['Start here', 'README template', 'Logos', 'Colours']}],
   core: {disableTelemetry: true},
 };
 
