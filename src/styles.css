@@ -101,12 +101,68 @@
   border-radius: 4px;
 }
 
+/* A code block is never the colour of the page behind it: ink ground, paper
+   text, 12.6:1, as in the handbook. */
 .oaix-readme pre {
   max-height: 32rem;
   overflow: auto;
   padding: 1rem;
-  border: 1px solid #c9c5ba;
+  border: 1px solid #0a1315;
   border-radius: 8px;
-  background: #f1efe9;
+  background: #1d2c30;
+  color: #f1efe9;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
   white-space: pre-wrap;
+}
+
+.oaix-readme pre code {
+  color: inherit;
+}
+
+/* Storybook's own code blocks: the fenced blocks in the documentation pages
+   and the "Show code" panels. Storybook colours them for a white page. Here
+   they get the same ink ground, and every token the same paper text. */
+.sbdocs .docblock-source {
+  border: 1px solid #0a1315;
+  border-radius: 8px;
+  background: #1d2c30;
+  box-shadow: none;
+}
+
+.sbdocs .docblock-source pre,
+.sbdocs .docblock-source code,
+.sbdocs .docblock-source span {
+  background: transparent !important;
+  color: #f1efe9 !important;
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+
+/* The copy button on a code block. */
+.sbdocs .docblock-source button {
+  border-color: #657a81;
+  background: #0a1315;
+  color: #f1efe9;
+}
+
+/* Inline code: a tint with a border, so it reads on the paper page. */
+.sbdocs-content :not(pre):not(div) > code {
+  border: 1px solid #c9c5ba;
+  background: #e9e6dd;
+  color: #0a1315;
+}
+
+/* Tables in the documentation pages: paper tones, not Storybook's blue tint. */
+.sbdocs-content table th {
+  background: #f1efe9;
+  text-align: left;
+}
+
+.sbdocs-content table tr:nth-of-type(2n) {
+  background: #f1efe9;
+}
+
+.sbdocs-content table tr:nth-of-type(2n + 1) {
+  background: #ffffff;
 }
