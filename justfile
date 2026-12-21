@@ -19,11 +19,11 @@ fmt:
 
 # Run the unit tests.
 unit: install
-    yarn test
+    bash scripts/no-warnings.sh yarn test
 
-# Build the Storybook and the agent files into dist/.
+# Build the Storybook and the agent files into dist/. A warning fails the build.
 build: install
-    yarn build
+    bash scripts/no-warnings.sh yarn build
 
 # Everything CI runs.
 test: lint unit build
