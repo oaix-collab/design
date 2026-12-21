@@ -1,0 +1,11 @@
+<meta name="description" content="OAIX Collab logos, colour tokens and README template." />
+<script>
+  // Storybook's preview has no main landmark. A screen reader user needs one
+  // to jump to the content (WCAG 2.2: 1.3.1, 2.4.1).
+  window.addEventListener('DOMContentLoaded', function () {
+    ['storybook-root', 'storybook-docs'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('role', 'main');
+    });
+  });
+</script>

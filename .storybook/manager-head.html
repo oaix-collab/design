@@ -1,0 +1,59 @@
+<meta name="description" content="OAIX Collab logos, colour tokens and README template, published as a Storybook." />
+<link rel="icon" type="image/png" href="v1/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=DM+Mono&display=swap"
+/>
+<style>
+  /* A text box is white wherever it sits on a coloured ground. The sidebar is
+     ink, so the search box is white with ink text. */
+  .search-field {
+    background: #ffffff !important;
+    color: #0a1315 !important;
+  }
+
+  .search-field input {
+    color: #0a1315 !important;
+  }
+
+  .search-field input::placeholder {
+    color: #3f535a !important;
+    opacity: 1 !important;
+  }
+
+  .search-field svg {
+    color: #3f535a !important;
+  }
+
+  .search-field code,
+  .search-field span {
+    color: #3f535a !important;
+  }
+
+  /* The selected page: ink text on mint, 12.9:1. Storybook's own is white on
+     teal, 2.3:1. */
+  .sidebar-item[data-selected='true']::before {
+    background: #3df0d5 !important;
+  }
+
+  .sidebar-item[data-selected='true'],
+  .sidebar-item[data-selected='true'] * {
+    color: #0a1315 !important;
+  }
+
+  /* The skip links: ink on mint, 12.9:1. */
+  a[href^='#'] {
+    background: #3df0d5 !important;
+    color: #0a1315 !important;
+  }
+
+  /* Keyboard focus: one ring, 2px (WCAG 2.2: 2.4.7, 1.4.11). Mint on the ink
+     frame is 12.9:1. Storybook gives the search box and the tree's expand
+     buttons no ring at all. */
+  :focus-visible,
+  .search-field:focus-within {
+    outline: 2px solid #3df0d5 !important;
+    outline-offset: 2px !important;
+  }
+</style>

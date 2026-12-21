@@ -39,14 +39,40 @@ https://oaix-collab.github.io/design/tokens.json
 
 ## For agents and language models
 
-| Path | What it is |
-| --- | --- |
-| [`llms.txt`](llms.txt) | what this site holds, with a link to each file |
-| [`llms-full.txt`](llms-full.txt) | the same, with the README template and the tokens in full |
-| [`assets.json`](assets.json) | every published file: its URL, its type, its size and what it is for |
-| [`mcp.json`](mcp.json) | the published files as a list of resources, in the shape of a Model Context Protocol `resources/list` result |
-| [`manifests/components.json`](manifests/components.json) | Storybook's manifest of the components and their stories |
-| [`manifests/docs.json`](manifests/docs.json) | Storybook's manifest of the documentation pages |
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Path</th>
+      <th scope="col">What it is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="llms.txt" target="_blank" rel="noreferrer"><code>llms.txt</code></a></td>
+      <td>what this site holds, with a link to each file</td>
+    </tr>
+    <tr>
+      <td><a href="llms-full.txt" target="_blank" rel="noreferrer"><code>llms-full.txt</code></a></td>
+      <td>the same, with the README template and the tokens in full</td>
+    </tr>
+    <tr>
+      <td><a href="assets.json" target="_blank" rel="noreferrer"><code>assets.json</code></a></td>
+      <td>every published file: its URL, its type, its size and what it is for</td>
+    </tr>
+    <tr>
+      <td><a href="mcp.json" target="_blank" rel="noreferrer"><code>mcp.json</code></a></td>
+      <td>the published files as a list of resources, in the shape of a Model Context Protocol <code>resources/list</code> result</td>
+    </tr>
+    <tr>
+      <td><a href="manifests/components.json" target="_blank" rel="noreferrer"><code>manifests/components.json</code></a></td>
+      <td>Storybook's manifest of the components and their stories</td>
+    </tr>
+    <tr>
+      <td><a href="manifests/docs.json" target="_blank" rel="noreferrer"><code>manifests/docs.json</code></a></td>
+      <td>Storybook's manifest of the documentation pages</td>
+    </tr>
+  </tbody>
+</table>
 
 This published site is static files. It is not a Model Context Protocol server.
 For one, run the Storybook from a checkout: `just storybook` serves an MCP
