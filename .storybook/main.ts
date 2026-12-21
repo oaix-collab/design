@@ -18,6 +18,13 @@ const config: StorybookConfig = {
   // from preview.ts.
   storySorts: [{order: ['Start here', 'README template', 'Logos', 'Colours']}],
   core: {disableTelemetry: true},
+  // Storybook's own preview bundle is 1.2 MB and is not ours to split. Vite's
+  // size notice starts at 500 kB, so the budget is set above the bundle: the
+  // build prints nothing today and speaks up if the bundle grows past it.
+  viteFinal: (viteConfig) => ({
+    ...viteConfig,
+    build: {...viteConfig.build, chunkSizeWarningLimit: 1300},
+  }),
 };
 
 export default config;
