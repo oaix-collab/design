@@ -166,3 +166,22 @@
 .sbdocs-content table tr:nth-of-type(2n + 1) {
   background: #ffffff;
 }
+
+/* Keyboard focus: one ring, 2px, 6.2:1 on paper (WCAG 2.2: 2.4.7, 1.4.11).
+   Inside an ink code block the ring is mint, 12.9:1. */
+:focus-visible {
+  outline: 2px solid #0b6a5f !important;
+  outline-offset: 2px !important;
+}
+
+.oaix-readme pre:focus-visible,
+.docblock-source :focus-visible {
+  outline-color: #3df0d5 !important;
+  outline-offset: -2px !important;
+}
+
+/* Storybook marks a required property with an orange asterisk at 3.3:1.
+   This one is 6.0:1 on paper. */
+.sbdocs span[title='Required'] {
+  color: #a24111 !important;
+}

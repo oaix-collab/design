@@ -1,3 +1,4 @@
+<meta name="description" content="OAIX Collab logos, colour tokens and README template, published as a Storybook." />
 <link rel="icon" type="image/png" href="v1/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link
@@ -9,5 +10,18 @@
      tinted, and Storybook leaves its search box transparent. */
   .search-field {
     background: #ffffff !important;
+  }
+
+  /* Keyboard focus: one ring, 2px, 6.2:1 on the sidebar (WCAG 2.2: 2.4.7,
+     1.4.11). Storybook gives the search box and the tree's expand buttons no
+     ring at all. */
+  :focus-visible {
+    outline: 2px solid #0b6a5f !important;
+    outline-offset: 2px !important;
+  }
+
+  .search-field:focus-within {
+    outline: 2px solid #0b6a5f !important;
+    outline-offset: 2px !important;
   }
 </style>
