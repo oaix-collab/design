@@ -1,0 +1,104 @@
+# Copyright (c) 2026 OAIX Collab contributors
+# SPDX-License-Identifier: MIT
+name: Rules
+
+# The OAIX Collab commit and branch rules. Other repositories call the shared
+# action in oaix-collab/gh-actions. This repository is public, and a public
+# repository cannot load an action from a private one, so the same rules are
+# checked here:
+#
+#   every commit is signed, and GitHub verified the signature
+#   history is linear: no merge commits
+#   a pull request title follows the commit format, because a squash merge
+#     makes it the commit message on main
+#   a commit on main arrived by a merged pull request, and main was not
+#     force pushed
+#
+# The plan this organization is on has no rule that can refuse a push, so on
+# main this reports a breach after the fact. No checkout: it reads the GitHub
+# API and runs nothing from the commits under test.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  rules:
+    name: Rules
+    runs-on: ubuntu-26.04
+    # Never cancelled: a cancelled run leaves its commits unchecked.
+    concurrency:
+      group: rules-${{ github.event_name }}-${{ github.sha }}-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Check the rules
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          failed=0
+          breach() { echo "::error title=$1::$2"; failed=1; }
+
+          case "$EVENT" in
+            pull_request)
+              types='fix|feat|cherry-pick|chore|security|ci|docs|test|refactor|perf|release'
+              pattern="^($types)(\([a-z0-9._/-]+\))?: (.+)$"
+              if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+                breach "Pull request title" "The title must be <type>[(<scope>)]: <summary>, with a type from: ${types//|/, }."
+              else
+                summary=${BASH_REMATCH[3]}
+                (( ${#summary} <= 80 )) || breach "Pull request title" "The summary is ${#summary} characters. The most is 80."
+                [[ "$summary" != *. ]] || breach "Pull request title" "The summary must not end with a full stop."
+              fi
+              commits=$(gh api --paginate "repos/$REPO/pulls/$PR/commits" \
+                --jq '.[] | [.sha, .commit.verification.verified, (.parents | length)] | @tsv')
+              ;;
+            push)
+              if [[ "$BEFORE" =~ ^0+$ ]]; then
+                commits=$(gh api "repos/$REPO/commits/$AFTER" \
+                  --jq '[.sha, .commit.verification.verified, (.parents | length)] | @tsv')
+              else
+                status=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq .status)
+                if [[ "$status" != ahead && "$status" != identical ]]; then
+                  breach "Force push" "main moved from $BEFORE to $AFTER and the old commit is no longer in its history."
+                fi
+                commits=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" \
+                  --jq '.commits[] | [.sha, .commit.verification.verified, (.parents | length)] | @tsv')
+              fi
+              ;;
+            *)
+              breach "Rules" "The event $EVENT has no rules. Nothing was checked."
+              commits=""
+              ;;
+          esac
+
+          count=0
+          while IFS=$'\t' read -r sha verified parents; do
+            [[ -z "$sha" ]] && continue
+            count=$((count + 1))
+            [[ "$verified" == true ]] || breach "Signed commits" "Commit $sha is not signed, or GitHub could not verify its signature."
+            (( parents <= 1 )) || breach "Linear history" "Commit $sha is a merge commit."
+            if [[ "$EVENT" == push && ! "$BEFORE" =~ ^0+$ ]]; then
+              merged=$(gh api "repos/$REPO/commits/$sha/pulls" --jq '[.[] | select(.merged_at != null)] | length')
+              (( merged > 0 )) || breach "Pull requests" "Commit $sha is on main and did not arrive by a merged pull request."
+            fi
+          done <<< "$commits"
+
+          if (( count == 0 )); then
+            breach "Rules" "No commits were found to check."
+          fi
+          if (( failed )); then
+            exit 1
+          fi
+          echo "Checked $count commit(s). All rules passed."

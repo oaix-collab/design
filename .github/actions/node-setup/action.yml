@@ -1,0 +1,46 @@
+# Copyright (c) 2026 OAIX Collab contributors
+# SPDX-License-Identifier: MIT
+name: Node setup
+description: Install Node from .node-version, enforce Node 26 or later, and put the pinned, checksum-verified Yarn on PATH. Needs a checkout.
+
+# This repository is public, and a public repository cannot load an action
+# from the private oaix-collab/gh-actions. This does what its node-setup does.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .node-version
+        package-manager-cache: false
+
+    - name: Enforce the Node version
+      shell: bash
+      run: |
+        major=$(node -p 'process.versions.node.split(".")[0]')
+        if (( major < 26 )); then
+          echo "::error::Node 26 or later is required, found $(node -v)"
+          exit 1
+        fi
+
+    # Node 25 and later ship no corepack. Fetch the Yarn release that
+    # packageManager pins, and check it against the sha512 in that pin.
+    - name: Set up Yarn
+      shell: bash
+      run: |
+        set -euo pipefail
+        pin=$(node -p 'require(process.cwd() + "/package.json").packageManager || ""')
+        if [[ ! "$pin" =~ ^yarn@([0-9]+\.[0-9]+\.[0-9]+)\+sha512\.([0-9a-f]{128})$ ]]; then
+          echo "::error file=package.json::packageManager must be yarn@<x.y.z>+sha512.<hex>, got '$pin'"
+          exit 1
+        fi
+        version=${BASH_REMATCH[1]}
+        sha512=${BASH_REMATCH[2]}
+        dir="$RUNNER_TEMP/yarn-$version"
+        mkdir -p "$dir"
+        curl -fsSL --retry 3 -o "$dir/yarn.js" \
+          "https://repo.yarnpkg.com/$version/packages/yarnpkg-cli/bin/yarn.js"
+        echo "$sha512  $dir/yarn.js" | sha512sum -c --quiet -
+        printf '#!/bin/sh\nexec node "%s" "$@"\n' "$dir/yarn.js" > "$dir/yarn"
+        chmod +x "$dir/yarn"
+        echo "$dir" >> "$GITHUB_PATH"
+        echo "Yarn $version"

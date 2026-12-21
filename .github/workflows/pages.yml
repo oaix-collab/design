@@ -1,0 +1,55 @@
+# Copyright (c) 2026 OAIX Collab contributors
+# SPDX-License-Identifier: MIT
+name: Pages
+
+# Publish the Storybook to https://oaix-collab.github.io/design/ on every
+# merge to main. There are no versions: a published image never changes, so a
+# merge cannot break a README that exists.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One publish at a time, and never cancel one that is running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A local copy: a public repository cannot load the private
+      # oaix-collab/gh-actions.
+      - uses: ./.github/actions/node-setup
+
+      - run: yarn install --immutable
+
+      - run: yarn test
+
+      - run: yarn build
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

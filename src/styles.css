@@ -1,0 +1,112 @@
+/* Copyright (c) 2026 OAIX Collab contributors */
+/* SPDX-License-Identifier: MIT */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=DM+Mono&family=Instrument+Serif&display=swap');
+
+.oaix-logo,
+.oaix-palette,
+.oaix-readme,
+.oaix-copy {
+  font-family: Archivo, system-ui, sans-serif;
+  color: #0a1315;
+}
+
+.oaix-logo {
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+}
+
+.oaix-logo__stage {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem;
+  border: 1px solid #c9c5ba;
+  border-radius: 8px;
+  background: #faf8f5;
+}
+
+.oaix-logo--white .oaix-logo__stage {
+  background: #0a1315;
+}
+
+.oaix-logo figcaption {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.oaix-logo code,
+.oaix-readme code,
+.oaix-palette code {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.oaix-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.oaix-copy button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #0b6a5f;
+  border-radius: 6px;
+  background: #0b6a5f;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.oaix-copy button:focus-visible {
+  outline: 2px solid #0a1315;
+  outline-offset: 2px;
+}
+
+.oaix-copy [role='status'] {
+  font-size: 0.85rem;
+  color: #3f535a;
+}
+
+.oaix-palette {
+  width: 100%;
+  max-width: 44rem;
+  border-collapse: collapse;
+}
+
+.oaix-palette caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.oaix-palette th,
+.oaix-palette td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #dcd9d0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.oaix-palette thead th {
+  font-weight: 600;
+}
+
+.oaix-palette__chip {
+  display: block;
+  width: 3rem;
+  height: 2rem;
+  border: 1px solid #657a81;
+  border-radius: 4px;
+}
+
+.oaix-readme pre {
+  max-height: 32rem;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #c9c5ba;
+  border-radius: 8px;
+  background: #f1efe9;
+  white-space: pre-wrap;
+}

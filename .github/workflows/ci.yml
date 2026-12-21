@@ -1,0 +1,47 @@
+# Copyright (c) 2026 OAIX Collab contributors
+# SPDX-License-Identifier: MIT
+name: CI
+
+# Check, test and build. The commit and branch rules run in rules.yml, and
+# pages.yml publishes the site.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-26.04
+    concurrency:
+      group: test-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history: the image check compares with main.
+          fetch-depth: 0
+
+      # Node from .node-version, Node 26 or later enforced, and the Yarn
+      # release pinned by packageManager, checksum-verified.
+      # A local copy: a public repository cannot load the private
+      # oaix-collab/gh-actions.
+      - uses: ./.github/actions/node-setup
+
+      - run: yarn install --immutable
+
+      - run: yarn exec tsc --noEmit
+
+      # A published image is never changed or removed. On main there is
+      # nothing to compare with but main itself.
+      - name: Published images are unchanged
+        if: github.event_name == 'pull_request'
+        run: scripts/check-assets.sh "origin/${{ github.base_ref }}"
+
+      - run: yarn test
+
+      - run: yarn build

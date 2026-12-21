@@ -1,0 +1,25 @@
+# Dependency bumps arrive as reviewed pull requests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    commit-message:
+      prefix: chore
+      include: scope
+    schedule:
+      interval: weekly
+    groups:
+      package-deps:
+        patterns: ["*"]
+
+  # Moves the pins on the shared rule actions and every other action.
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: ci
+    # Daily: a project follows the shared rule actions closely.
+    schedule:
+      interval: daily
+    groups:
+      actions:
+        patterns: ["*"]
