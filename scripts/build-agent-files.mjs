@@ -22,6 +22,7 @@ export const DESCRIPTIONS = {
   'v1/oaix-logo-white.svg': 'The OAIX wordmark in white, for dark backgrounds.',
   'v1/favicon.png': 'The OAIX favicon.',
   'templates/README.md': 'The README every OAIX Collab project starts from. Its images load from this site.',
+  'social-card.png': 'The image a chat or a social site shows for a link to this site. 1200 by 630.',
   'tokens.json': 'The OAIX colour and font tokens, in light and in dark mode.',
 };
 

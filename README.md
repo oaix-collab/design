@@ -81,6 +81,7 @@ The published site is static files. It is not a Model Context Protocol server.
 | `public/v1/` | The images READMEs load. Never changed once published |
 | `public/templates/` | The README template |
 | `public/tokens.json` | The colour and font tokens |
+| `public/social-card.png` | The link preview image. Drawn by `renderSocialCardPng` in `oaix-collab/docusaurus-theme` |
 | `src/` | The components the stories show |
 | `stories/` | The Storybook pages |
 | `scripts/` | The agent files, and the check that no published image changed |

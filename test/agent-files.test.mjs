@@ -30,7 +30,7 @@ test('every published file is listed with a URL, a type and a purpose', () => {
   const assets = listAssets(publicDir);
   assert.deepEqual(
     assets.map((asset) => asset.path),
-    ['templates/README.md', 'tokens.json', 'v1/favicon.png', 'v1/oaix-logo-ink.svg', 'v1/oaix-logo-white.svg'],
+    ['social-card.png', 'templates/README.md', 'tokens.json', 'v1/favicon.png', 'v1/oaix-logo-ink.svg', 'v1/oaix-logo-white.svg'],
   );
   for (const asset of assets) {
     assert.equal(asset.url, `${SITE_URL}/${asset.path}`);
@@ -70,7 +70,7 @@ test('llms-full.txt carries the template and the tokens whole', () => {
 
 test('mcp.json lists each file as a resource', () => {
   const manifest = JSON.parse(renderMcpManifest(listAssets(publicDir)));
-  assert.equal(manifest.resources.length, 5);
+  assert.equal(manifest.resources.length, 6);
   for (const resource of manifest.resources) {
     assert.ok(resource.uri.startsWith(SITE_URL) && resource.name && resource.mimeType && resource.description);
   }
@@ -83,7 +83,7 @@ test('the agent files are written into a build', () => {
   fs.writeFileSync(path.join(build, 'manifests/components.json'), '{}');
   fs.writeFileSync(path.join(build, 'manifests/docs.json'), '{}');
   assert.deepEqual(writeAgentFiles(build, publicDir), ['llms.txt', 'llms-full.txt', 'assets.json', 'mcp.json']);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(build, 'assets.json'), 'utf8')).assets.length, 5);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(build, 'assets.json'), 'utf8')).assets.length, 6);
 });
 
 test('a build without the Storybook manifests fails', () => {
