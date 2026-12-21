@@ -1,0 +1,40 @@
+# Copyright (c) 2026 OAIX Collab contributors
+# SPDX-License-Identifier: MIT
+name: Rules
+
+# The OAIX Collab commit and branch rules, checked by the shared
+# parent action in oaix-collab/gh-actions. It picks the checks from the event:
+#
+#   pull request, push to main   signed commits, commit messages, branch rules
+#   push of a v* tag, delete     release rules: tags are not moved or deleted
+#
+# The plan this organization is on has no rule that can refuse a push, so on
+# main and on tags this reports a breach after the fact. No checkout: the
+# action reads the GitHub API and runs nothing from the commits under test.
+on:
+  pull_request:
+    # edited: a changed title is checked again. A squash merge makes the title
+    # the commit message on main.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+    tags: ['v*']
+  delete:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  rules:
+    name: Rules
+    runs-on: ubuntu-26.04
+    # Never cancelled: a cancelled run leaves its commits unchecked.
+    concurrency:
+      group: rules-${{ github.event_name }}-${{ github.sha }}-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: oaix-collab/gh-actions/rules@29e73201bfbb879b1685f83aad0eaddafb449315 # v0.0.1
+        with:
+          # One maintainer today. Raise to 1 when a second person can review.
+          required-approvals: "0"

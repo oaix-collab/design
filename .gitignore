@@ -1,0 +1,7 @@
+node_modules/
+dist/
+storybook-static/
+.yarn/*
+!.yarn/patches
+.pnp.*
+.DS_Store
