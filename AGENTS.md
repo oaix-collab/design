@@ -18,6 +18,13 @@ The organization's rules are in the handbook, `oaix-collab/handbook`. Read its
 4. **Every file in `public/` needs a line in `DESCRIPTIONS`** in
    `scripts/build-agent-files.mjs`. The build fails without one.
 
+## Why the workflows differ from other repositories
+
+A public repository cannot load an action from the private
+`oaix-collab/gh-actions`. So `.github/workflows/rules.yml` checks the commit
+and branch rules itself, and `.github/actions/node-setup` is a local copy of
+the Node setup. Keep both in step with `gh-actions`.
+
 ## Where things are
 
 | To | Edit |

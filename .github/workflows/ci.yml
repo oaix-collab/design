@@ -28,7 +28,9 @@ jobs:
 
       # Node from .node-version, Node 26 or later enforced, and the Yarn
       # release pinned by packageManager, checksum-verified.
-      - uses: oaix-collab/gh-actions/node-setup@29e73201bfbb879b1685f83aad0eaddafb449315 # v0.0.1
+      # A local copy: a public repository cannot load the private
+      # oaix-collab/gh-actions.
+      - uses: ./.github/actions/node-setup
 
       - run: yarn install --immutable
 
